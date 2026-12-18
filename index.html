@@ -3,230 +3,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f9fafb">
+  <meta name="theme-color" content="#FAF7F2">
   <title>Pirkei Avot Hebrew Letter Game</title>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
-      background: #f9fafb;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 100vh;
-      font-family: 'Frank Ruhl Libre', Arial, "Noto Sans Hebrew", "Segoe UI", sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      margin-top: 52px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: min(100%, 960px);
-      padding: 0 16px 32px;
-    }
-    .level-indicator {
-      font-size: 1.1rem;
-      color: #4A90E2;
-      margin-bottom: 12px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      font-family: 'Segoe UI', Arial, sans-serif;
-    }
-    #target-box {
-      font-size: 2.2rem;
-      font-weight: bold;
+      background: #FAF7F2;
       color: #22223b;
-      background: #e6eaf3;
-      padding: 0.5em 1.2em;
-      border-radius: 1em;
-      margin-bottom: 32px;
-      min-width: 120px;
-      text-align: center;
-      letter-spacing: 0.1em;
-      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.07);
-      transition: background 0.3s;
-      direction: rtl;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5em;
+      min-height: 100dvh;
+      font-family: 'Frank Ruhl Libre', Arial, "Noto Sans Hebrew", sans-serif;
+      margin: 0;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100%, 720px);
+      padding: 18px 16px 28px;
+      gap: 16px;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .level-indicator {
+      font-size: 0.95rem;
+      color: #7a746b;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    #target-box {
+      --accent: #3B7DDD;
+      --accent-soft: #E6F0FD;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 28px;
+      border-radius: 20px;
+      min-width: 150px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
     .target-hebrew {
       font-family: 'Frank Ruhl Libre', serif;
-      font-size: 2.5rem;
+      font-size: clamp(2.1rem, 8vw, 2.8rem);
       font-weight: 700;
-      letter-spacing: 0.15em;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
     }
+
     .target-english {
-      font-size: 1.1rem;
-      color: #4A90E2;
-      font-weight: 400;
-      letter-spacing: 0.07em;
-      margin-top: 0.1em;
-      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+      font-family: system-ui, -apple-system, sans-serif;
     }
+
+    .target-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+      min-height: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .dot.filled {
+      background: var(--accent);
+      transform: scale(1.15);
+    }
+
     #sentence {
-      font-size: 2.3rem;
-      letter-spacing: 0.15em;
-      word-spacing: 0.5em;
+      flex: 1;
       display: flex;
       flex-wrap: wrap;
+      align-content: center;
       justify-content: center;
-      margin-bottom: 28px;
+      column-gap: 0.55em;
+      row-gap: 0.35em;
+      width: 100%;
+      font-size: clamp(2.5rem, 10.5vw, 3.8rem);
       user-select: none;
       direction: rtl;
       font-family: 'Frank Ruhl Libre', serif;
+      padding: 8px 0;
     }
+
+    .word {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 0.04em;
+    }
+
     .letter {
       cursor: pointer;
       border: 0;
       font-size: inherit;
-      line-height: 1.2;
-      min-width: 44px;
-      min-height: 48px;
+      line-height: 1.15;
+      min-width: 1.05em;
+      min-height: 1.2em;
       touch-action: manipulation;
-      padding: 0 0.19em;
-      margin: 0 0.025em;
-      border-radius: 0.2em;
+      padding: 0 0.08em;
+      border-radius: 0.18em;
       transition:
-        color 0.23s cubic-bezier(.4,2,.3,.9),
-        border 0.23s cubic-bezier(.4,2,.3,.9),
-        background 0.23s cubic-bezier(.4,2,.3,.9),
-        -webkit-text-stroke-color 0.23s cubic-bezier(.4,2,.3,.9),
-        box-shadow 0.18s;
+        color 0.22s ease,
+        background 0.22s ease,
+        -webkit-text-stroke-color 0.22s ease,
+        transform 0.15s ease;
       font-family: inherit;
       background: transparent;
-      position: relative;
-      z-index: 1;
-
-      /* Outlined look */
       color: transparent;
-      -webkit-text-stroke: 2px #b0b0b0;
-      text-stroke: 2px #b0b0b0; /* fallback */
-      box-shadow: none;
+      -webkit-text-stroke: 2px #b5afa6;
+      text-stroke: 2px #b5afa6;
     }
-    .letter:focus-visible { outline: 3px solid #1E3A8A; outline-offset: 2px; }
+
+    .letter:active {
+      transform: scale(0.92);
+    }
+
+    .letter:focus-visible {
+      outline: 3px solid #22223b;
+      outline-offset: 2px;
+    }
+
     .letter.active {
-      /* Fill in blue, outline remains */
-      color: #4A90E2;
-      -webkit-text-stroke: 2px #4A90E2;
-      text-stroke: 2px #4A90E2;
-      background: #e8f1fa;
-      box-shadow: 0 0 12px 0 #4A90E233;
-      border-radius: 0.2em;
+      color: var(--letter-color, #3B7DDD);
+      -webkit-text-stroke: 2px var(--letter-color, #3B7DDD);
+      text-stroke: 2px var(--letter-color, #3B7DDD);
+      background: var(--letter-soft, #E6F0FD);
     }
+
     .letter.completed {
-      color: #1E3A8A;
-      -webkit-text-stroke: 2px #1E3A8A;
-      text-stroke: 2px #1E3A8A;
-      background: #d7ddf1;
-      animation: pop 0.4s cubic-bezier(.4,2,.3,.9);
-      box-shadow: 0 0 16px 0 #1E3A8A33;
-      border-radius: 0.2em;
+      color: var(--letter-color, #3B7DDD);
+      -webkit-text-stroke: 2px var(--letter-color, #3B7DDD);
+      text-stroke: 2px var(--letter-color, #3B7DDD);
+      background: var(--letter-soft, #E6F0FD);
+      animation: pop 0.38s cubic-bezier(.4, 2, .3, .9);
     }
+
     @keyframes pop {
       0%   { transform: scale(1); }
-      60%  { transform: scale(1.22);}
-      100% { transform: scale(1);}
+      55%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
     }
+
     .letter.nonclick {
       cursor: default;
-      background: none;
-      color: #bbb;
+      color: #b5afa6;
       pointer-events: none;
       -webkit-text-stroke: 0;
       text-stroke: 0;
+      min-width: auto;
     }
+
+    .bottom-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 72px;
+    }
+
+    #level-meta {
+      width: 100%;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .translation {
+      font-size: 1.1rem;
+      line-height: 1.45;
+      color: #22223b;
+      background: #EFECE6;
+      padding: 12px 16px;
+      border-radius: 14px;
+    }
+
+    .transliteration {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #6b655d;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+
     #restart-btn,
     #next-btn {
-      margin-top: 18px;
-      padding: 0.5em 1.5em;
-      font-size: 1.1rem;
-      border-radius: 0.7em;
+      padding: 12px 24px;
+      font-size: 1.05rem;
+      border-radius: 14px;
       border: none;
-      background: #4A90E2;
+      background: #22223b;
       color: #fff;
-      font-weight: bold;
-      letter-spacing: 0.05em;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.09);
-      transition: background 0.22s;
-      margin-right: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    #restart-btn:hover,
-    #next-btn:hover {
-      background: #1E3A8A;
+
+    #restart-btn {
+      background: #E5E0D8;
+      color: #22223b;
     }
+
+    #restart-btn:active,
+    #next-btn:active {
+      transform: scale(0.96);
+    }
+
     #complete-message {
-      font-size: 2rem;
-      margin-top: 32px;
-      color: #27ae60;
+      font-size: 1.5rem;
+      color: #2E7D32;
       font-weight: bold;
-      letter-spacing: 0.08em;
       opacity: 0;
-      transition: opacity 0.6s;
+      transition: opacity 0.5s;
       text-align: center;
+      display: none;
     }
+
     #complete-message.show {
+      display: block;
       opacity: 1;
-    }
-    #level-meta {
-      min-height: 54px;
-      margin-bottom: 18px;
-      text-align: center;
-      font-size: 1.17rem;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      line-height: 1.53;
-      color: #333;
-    }
-    .translation {
-      margin-top: 14px;
-      font-size: 1.25rem;
-      color: #1b2b3a;
-      background: #e6eaf3;
-      padding: 0.7em 1.2em;
-      border-radius: 0.8em;
-      font-family: 'Segoe UI', Arial, sans-serif;
-    }
-    .transliteration {
-      margin-top: 7px;
-      font-size: 1.02rem;
-      color: #4A90E2;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      letter-spacing: 0.02em;
-      background: none;
-      padding: 0;
-      border-radius: 0;
-    }
-    @media (max-width: 600px) {
-      .container { margin-top: 24px; }
-      #sentence {
-        font-size: 1.8rem;
-      }
-      #target-box {
-        font-size: 1.1rem;
-      }
-      .target-hebrew {
-        font-size: 1.5rem;
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="level-indicator" id="level-indicator"></div>
-    <div id="target-box" aria-live="polite"></div>
+    <div class="top-bar">
+      <div class="level-indicator" id="level-indicator"></div>
+      <div id="target-box" aria-live="polite"></div>
+    </div>
+
     <div id="sentence"></div>
-    <div id="level-meta"></div>
-    <button id="restart-btn" style="display: none;">Restart Level</button>
-    <button id="next-btn" style="display: none;">Next Level</button>
-    <div id="complete-message">!הושלם<br>All Levels Complete!</div>
+
+    <div class="bottom-bar">
+      <div id="level-meta"></div>
+      <div class="controls">
+        <button id="restart-btn" style="display: none;">Restart</button>
+        <button id="next-btn" style="display: none;">Next Level</button>
+      </div>
+      <div id="complete-message">!הושלם — All Levels Complete!</div>
+    </div>
   </div>
+
   <script>
-    // ----------- LEVEL DATA: Pirkei Avot 1:1-1:5 -----------
     const LEVELS = [
       {
         hebrew: "משה קיבל תורה מסיני ומסרה ליהושע",
@@ -254,69 +312,48 @@
         translation: "Raise up many disciples; make a fence for the Torah."
       }
     ];
-    // -------------------------------------------------------
 
-    // English names for Hebrew letters (including finals)
+    const PALETTE = [
+      { main: '#D1495B', soft: '#FCE8EB' }, // Coral red
+      { main: '#2E7D6F', soft: '#E3F3F0' }, // Teal
+      { main: '#D97706', soft: '#FEF3C7' }, // Marigold
+      { main: '#3B6FD4', soft: '#E7EFFD' }, // Cobalt
+      { main: '#7E57C2', soft: '#EFE9FA' }, // Plum
+      { main: '#C2593F', soft: '#FBECE8' }, // Terracotta
+      { main: '#4F772D', soft: '#ECF4E5' }, // Olive
+      { main: '#B54886', soft: '#F9E8F2' }  // Berry
+    ];
+
     const HEBREW_LETTER_NAMES = {
-      'א': 'Alef',  'ב': 'Bet',    'ג': 'Gimel',  'ד': 'Dalet',  'ה': 'He',
-      'ו': 'Vav',   'ז': 'Zayin',  'ח': 'Chet',   'ט': 'Tet',    'י': 'Yod',
-      'כ': 'Kaf',   'ך': 'Kaf (Final)',  'ל': 'Lamed',  'מ': 'Mem',   'ם': 'Mem (Final)',
-      'נ': 'Nun',   'ן': 'Nun (Final)',  'ס': 'Samech', 'ע': 'Ayin',  'פ': 'Pe',
-      'ף': 'Pe (Final)',  'צ': 'Tsadi',  'ץ': 'Tsadi (Final)', 'ק': 'Kuf',   'ר': 'Resh',
-      'ש': 'Shin',  'ת': 'Tav'
+      'א': 'Alef', 'ב': 'Bet', 'ג': 'Gimel', 'ד': 'Dalet', 'ה': 'He',
+      'ו': 'Vav', 'ז': 'Zayin', 'ח': 'Chet', 'ט': 'Tet', 'י': 'Yod',
+      'כ': 'Kaf', 'ך': 'Kaf (Final)', 'ל': 'Lamed', 'מ': 'Mem', 'ם': 'Mem (Final)',
+      'נ': 'Nun', 'ן': 'Nun (Final)', 'ס': 'Samech', 'ע': 'Ayin', 'פ': 'Pe',
+      'ף': 'Pe (Final)', 'צ': 'Tsadi', 'ץ': 'Tsadi (Final)', 'ק': 'Kuf', 'ר': 'Resh',
+      'ש': 'Shin', 'ת': 'Tav'
     };
-    // For base-to-name mapping (for grouped display)
+
     const BASE_TO_NAME = {
-      'א': 'Alef',
-      'ב': 'Bet',
-      'ג': 'Gimel',
-      'ד': 'Dalet',
-      'ה': 'He',
-      'ו': 'Vav',
-      'ז': 'Zayin',
-      'ח': 'Chet',
-      'ט': 'Tet',
-      'י': 'Yod',
-      'כ': 'Kaf',
-      'ל': 'Lamed',
-      'מ': 'Mem',
-      'נ': 'Nun',
-      'ס': 'Samech',
-      'ע': 'Ayin',
-      'פ': 'Pe',
-      'צ': 'Tsadi',
-      'ק': 'Kuf',
-      'ר': 'Resh',
-      'ש': 'Shin',
-      'ת': 'Tav'
+      'א': 'Alef', 'ב': 'Bet', 'ג': 'Gimel', 'ד': 'Dalet', 'ה': 'He',
+      'ו': 'Vav', 'ז': 'Zayin', 'ח': 'Chet', 'ט': 'Tet', 'י': 'Yod',
+      'כ': 'Kaf', 'ל': 'Lamed', 'מ': 'Mem', 'נ': 'Nun', 'ס': 'Samech',
+      'ע': 'Ayin', 'פ': 'Pe', 'צ': 'Tsadi', 'ק': 'Kuf', 'ר': 'Resh',
+      'ש': 'Shin', 'ת': 'Tav'
     };
-    // Hebrew final forms mapping
-    const FINAL_FORMS = {
-      'ך': 'כ',
-      'ם': 'מ',
-      'ן': 'נ',
-      'ף': 'פ',
-      'ץ': 'צ'
-    };
-    const BASE_TO_FINAL = {
-      'כ': 'ך',
-      'מ': 'ם',
-      'נ': 'ן',
-      'פ': 'ף',
-      'צ': 'ץ'
-    };
-    // Regex for Hebrew letters (excluding punctuation, niqqud, etc.)
+
+    const FINAL_FORMS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+    const BASE_TO_FINAL = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
     const HEBREW_LETTER_REGEX = /[א-תךםןףץ]/;
 
-    // State
     let gameState = {
       letters: [],
       currentTarget: null,
+      currentColor: PALETTE[0],
+      colorIndex: 0,
       finished: false,
       level: 0
     };
 
-    // DOM
     const sentenceDiv = document.getElementById('sentence');
     const targetBox = document.getElementById('target-box');
     const restartBtn = document.getElementById('restart-btn');
@@ -325,93 +362,85 @@
     const levelMeta = document.getElementById('level-meta');
     const levelIndicator = document.getElementById('level-indicator');
 
-    // Utility: get base letter (map final to base, else itself)
-    function baseLetter(char) {
-      return FINAL_FORMS[char] || char;
-    }
-    // Utility: get all displayable forms for a base letter
-    function displayForms(base) {
-      if (BASE_TO_FINAL[base]) {
-        return base + " / " + BASE_TO_FINAL[base];
-      }
-      return base;
-    }
-    // Utility: get English name for a base letter (for group display)
-    function englishName(base) {
-      if (BASE_TO_FINAL[base]) {
-        return BASE_TO_NAME[base];
-      }
-      return BASE_TO_NAME[base] || '';
+    function baseLetter(char) { return FINAL_FORMS[char] || char; }
+    function displayForms(base) { return BASE_TO_FINAL[base] ? `${base} / ${BASE_TO_FINAL[base]}` : base; }
+    function englishName(base) { return BASE_TO_NAME[base] || ''; }
+
+    function renderSentence(sentenceText) {
+      sentenceDiv.innerHTML = '';
+      gameState.letters = [];
+      const words = sentenceText.split(' ');
+
+      words.forEach(wordStr => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+
+        Array.from(wordStr).forEach(char => {
+          const isClickable = HEBREW_LETTER_REGEX.test(char);
+          const idx = gameState.letters.length;
+          const el = document.createElement(isClickable ? 'button' : 'span');
+          el.textContent = char;
+          el.className = isClickable ? 'letter' : 'letter nonclick';
+
+          const letterObj = {
+            char,
+            base: isClickable ? baseLetter(char) : null,
+            state: isClickable ? 'outline' : 'nonclick',
+            isClickable,
+            color: null,
+            dom: el
+          };
+
+          if (isClickable) {
+            el.type = 'button';
+            el.setAttribute('aria-label', HEBREW_LETTER_NAMES[char] || char);
+            el.addEventListener('click', () => handleLetterClick(idx));
+          }
+
+          gameState.letters.push(letterObj);
+          wordSpan.appendChild(el);
+        });
+
+        sentenceDiv.appendChild(wordSpan);
+      });
     }
 
-    // Parse sentence into clickable letter objects
-    function parseSentence(sentence) {
-      let arr = [];
-      let chars = Array.from(sentence);
-      let idx = 0;
-      for (const c of chars) {
-        if (HEBREW_LETTER_REGEX.test(c)) {
-          arr.push({
-            char: c,
-            base: baseLetter(c),
-            index: idx,
-            state: 'outline',
-            isClickable: true,
-            dom: null
-          });
-        } else {
-          arr.push({
-            char: c,
-            base: null,
-            index: idx,
-            state: 'nonclick',
-            isClickable: false,
-            dom: null
-          });
-        }
-        idx++;
-      }
-      return arr;
-    }
-    // Find all unique base letters in the sentence
-    function getUniqueBaseLetters(letters) {
-      const set = new Set();
-      letters.forEach(l => {
-        if (l.isClickable) set.add(l.base);
-      });
-      return Array.from(set);
-    }
-    // Render sentence
-    function renderSentence(letters) {
-      sentenceDiv.innerHTML = '';
-      letters.forEach((l, i) => {
-        let span = document.createElement(l.isClickable ? 'button' : 'span');
-        if (l.isClickable) {
-          span.type = 'button';
-          span.setAttribute('aria-label', HEBREW_LETTER_NAMES[l.char] || l.char);
-        }
-        span.textContent = l.char;
-        span.className = 'letter';
-        if (!l.isClickable) span.classList.add('nonclick');
-        else {
-          span.addEventListener('click', () => handleLetterClick(i));
-        }
-        l.dom = span;
-        sentenceDiv.appendChild(span);
-      });
-      updateLetterStates();
-    }
-    // Update coloring
     function updateLetterStates() {
-      gameState.letters.forEach((l, i) => {
-        let el = l.dom;
-        el.classList.remove('active','completed','nonclick');
-        if (!l.isClickable) el.classList.add('nonclick');
-        else if (l.state === 'active') el.classList.add('active');
+      gameState.letters.forEach(l => {
+        const el = l.dom;
+        el.classList.remove('active', 'completed');
+        if (l.color) {
+          el.style.setProperty('--letter-color', l.color.main);
+          el.style.setProperty('--letter-soft', l.color.soft);
+        }
+        if (l.state === 'active') el.classList.add('active');
         else if (l.state === 'completed') el.classList.add('completed');
       });
     }
-    // Pick next target letter
+
+    function updateTargetDots() {
+      const matching = gameState.letters.filter(
+        l => l.isClickable && l.base === gameState.currentTarget
+      );
+      const dotsHtml = matching
+        .map(l => `<span class="dot ${l.state !== 'outline' ? 'filled' : ''}"></span>`)
+        .join('');
+      const dotsEl = targetBox.querySelector('.target-dots');
+      if (dotsEl) dotsEl.innerHTML = dotsHtml;
+    }
+
+    function renderTargetBox(base) {
+      targetBox.style.display = 'flex';
+      targetBox.style.setProperty('--accent', gameState.currentColor.main);
+      targetBox.style.setProperty('--accent-soft', gameState.currentColor.soft);
+      targetBox.innerHTML = `
+        <span class="target-hebrew">${displayForms(base)}</span>
+        <span class="target-english">${englishName(base)}</span>
+        <div class="target-dots"></div>
+      `;
+      updateTargetDots();
+    }
+
     function pickNextTarget() {
       const remaining = gameState.letters.filter(
         l => l.isClickable && l.state !== 'completed'
@@ -421,112 +450,83 @@
         showLevelComplete();
         return;
       }
-      const unique = getUniqueBaseLetters(remaining);
-      const idx = Math.floor(Math.random() * unique.length);
-      const nextTarget = unique[idx];
+      const unique = [...new Set(remaining.map(l => l.base))];
+      const nextTarget = unique[Math.floor(Math.random() * unique.length)];
+
       gameState.currentTarget = nextTarget;
+      gameState.currentColor = PALETTE[gameState.colorIndex % PALETTE.length];
+      gameState.colorIndex++;
+
       renderTargetBox(nextTarget);
-      gameState.letters.forEach(l => {
-        if (l.isClickable && l.base === nextTarget && l.state === 'active') {
-          l.state = 'outline';
-        }
-      });
       updateLetterStates();
     }
-    function renderTargetBox(base) {
-      let forms = displayForms(base);
-      let name = englishName(base);
-      targetBox.innerHTML = `
-        <span class="target-hebrew">${forms}</span>
-        <span class="target-english">${name}</span>
-      `;
-    }
-    // Handle letter click
+
     function handleLetterClick(idx) {
       if (gameState.finished) return;
       const l = gameState.letters[idx];
-      if (!l.isClickable) return;
-      if (l.base !== gameState.currentTarget) return;
+      if (!l.isClickable || l.base !== gameState.currentTarget || l.state !== 'outline') return;
 
-      if (l.state === 'outline') {
-        l.state = 'active';
-        updateLetterStates();
-        const allFound = gameState.letters
-          .filter(ll => ll.isClickable && ll.base === gameState.currentTarget)
-          .every(ll => ll.state === 'active');
-        if (allFound) {
-          setTimeout(() => {
-            gameState.letters.forEach(ll => {
-              if (ll.isClickable && ll.base === gameState.currentTarget) {
-                ll.state = 'completed';
-              }
-            });
-            updateLetterStates();
-            setTimeout(pickNextTarget, 350);
-          }, 120);
-        }
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      l.state = 'active';
+      l.color = gameState.currentColor;
+      updateLetterStates();
+      updateTargetDots();
+
+      const allFound = gameState.letters
+        .filter(ll => ll.isClickable && ll.base === gameState.currentTarget)
+        .every(ll => ll.state === 'active');
+
+      if (allFound) {
+        setTimeout(() => {
+          gameState.letters.forEach(ll => {
+            if (ll.isClickable && ll.base === gameState.currentTarget) {
+              ll.state = 'completed';
+            }
+          });
+          updateLetterStates();
+          setTimeout(pickNextTarget, 320);
+        }, 100);
       }
     }
-    // Show level complete
+
     function showLevelComplete() {
       gameState.finished = true;
-      targetBox.innerHTML = '';
+      targetBox.style.display = 'none';
       restartBtn.style.display = '';
       nextBtn.style.display = (gameState.level < LEVELS.length - 1) ? '' : 'none';
-      // Show translation & transliteration
-      showLevelMeta();
+
+      const lev = LEVELS[gameState.level];
+      levelMeta.innerHTML = `
+        <div class="translation">${lev.translation}</div>
+        <div class="transliteration">${lev.transliteration}</div>
+      `;
+
       if (gameState.level === LEVELS.length - 1) {
         completeMessage.classList.add('show');
       }
     }
-    function showLevelMeta() {
-      const lev = LEVELS[gameState.level];
-      if (lev) {
-        levelMeta.innerHTML =
-          `<div class="translation">${lev.translation}</div>` +
-          `<div class="transliteration">${lev.transliteration}</div>`;
-      }
-    }
-    // Hide translation/transliteration
-    function hideLevelMeta() {
-      levelMeta.innerHTML = '';
-    }
-    // Restart this level
-    function restartLevel() {
-      completeMessage.classList.remove('show');
-      hideLevelMeta();
-      setupLevel(gameState.level);
-    }
-    // Next level
-    function nextLevel() {
-      if (gameState.level < LEVELS.length - 1) {
-        setupLevel(gameState.level + 1);
-      }
-    }
-    // Show level indicator
-    function showLevelIndicator() {
-      levelIndicator.textContent = `Level ${gameState.level + 1} of ${LEVELS.length}`;
-    }
-    // Setup a level
+
     function setupLevel(levelIdx) {
       gameState.level = levelIdx;
-      gameState.letters = parseSentence(LEVELS[levelIdx].hebrew);
       gameState.finished = false;
-      renderSentence(gameState.letters);
-      pickNextTarget();
-      showLevelIndicator();
+      gameState.colorIndex = levelIdx * 2; // Shift starting color each level
+      levelIndicator.textContent = `Level ${levelIdx + 1} of ${LEVELS.length}`;
+      levelMeta.innerHTML = '';
       restartBtn.style.display = 'none';
       nextBtn.style.display = 'none';
       completeMessage.classList.remove('show');
-      hideLevelMeta();
+
+      renderSentence(LEVELS[levelIdx].hebrew);
+      pickNextTarget();
     }
-    // Button events
-    restartBtn.addEventListener('click', restartLevel);
-    nextBtn.addEventListener('click', nextLevel);
 
-    // Initial game setup
+    restartBtn.addEventListener('click', () => setupLevel(gameState.level));
+    nextBtn.addEventListener('click', () => {
+      if (gameState.level < LEVELS.length - 1) setupLevel(gameState.level + 1);
+    });
+
     setupLevel(0);
-
   </script>
 </body>
 </html>
